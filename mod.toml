@@ -16,6 +16,15 @@ fabric_api = true
 modmenu = true
 annotations = { loaders = ["neoforge"] }
 
+[compatibility."26.1"]
+minecraft = ">=26.1 <=26.1.2"
+
+[compatibility."26.2"]
+minecraft = "26.2"
+
+[compatibility."26.3"]
+minecraft = "26.3"
+
 [overrides.targets."26.3.fabric".dependencies]
 fabric_api = "0.153.2+26.3"
 
