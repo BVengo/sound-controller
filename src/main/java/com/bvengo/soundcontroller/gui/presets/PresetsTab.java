@@ -1,6 +1,7 @@
 package com.bvengo.soundcontroller.gui.presets;
 
-import com.bvengo.soundcontroller.Translations;
+//? if <26.4
+//import com.bvengo.soundcontroller.Translations;
 import com.bvengo.soundcontroller.config.PresetConfig;
 import com.bvengo.soundcontroller.config.PresetData;
 import net.minecraft.client.Minecraft;
@@ -11,7 +12,8 @@ import net.minecraft.client.gui.layouts.Layout;
 import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.network.chat.Component;
+//? if <26.4
+//import net.minecraft.network.chat.Component;
 
 import java.util.function.Consumer;
 
@@ -28,7 +30,8 @@ public class PresetsTab implements Tab {
         this.presetListWidget = new PresetListWidget(Minecraft.getInstance(), 200, 100, 0);
     }
 
-    @Override
+    //? if <26.4 {
+    /*@Override
     public Component getTabTitle() {
         return Translations.translatableOf("tab.presets");
     }
@@ -37,6 +40,7 @@ public class PresetsTab implements Tab {
     public Component getTabExtraNarration() {
         return Component.empty();
     }
+    *///?}
 
     @Override
     public void visitChildren(Consumer<AbstractWidget> consumer) {

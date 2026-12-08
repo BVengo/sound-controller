@@ -1,5 +1,5 @@
 plugins {
-    id("net.fabricmc.fabric-loom") version "1.17-SNAPSHOT"
+    id("net.fabricmc.fabric-loom") version "1.19-SNAPSHOT"
 }
 
 apply(from = rootProject.file("build.common.gradle.kts"))
@@ -31,4 +31,12 @@ tasks.processResources {
     inputs.properties(props)
     filesMatching("fabric.mod.json") { expand(props) }
     exclude("META-INF/neoforge.mods.toml")
+}
+
+stonecutter {
+    replacements.string {
+        direction = eval(current.version, ">26.3")
+        replace("net.minecraft.client.renderer.RenderPipelines", "net.minecraft.client.gui.GuiPipeline")
+        replace("RenderPipelines.GUI_TEXTURED", "GuiPipeline.TEXTURED")
+    }
 }

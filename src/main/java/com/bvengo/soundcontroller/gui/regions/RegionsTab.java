@@ -12,7 +12,8 @@ import net.minecraft.client.gui.layouts.Layout;
 import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.network.chat.Component;
+//? if <26.4
+//import net.minecraft.network.chat.Component;
 
 import java.util.function.Consumer;
 
@@ -29,7 +30,8 @@ public class RegionsTab implements Tab {
         this.regionListWidget = new RegionListWidget(Minecraft.getInstance(), 200, 100, 0);
     }
 
-    @Override
+    //? if <26.4 {
+    /*@Override
     public Component getTabTitle() {
         return com.bvengo.soundcontroller.Translations.translatableOf("tab.regions");
     }
@@ -38,6 +40,7 @@ public class RegionsTab implements Tab {
     public Component getTabExtraNarration() {
         return Component.empty();
     }
+    *///?}
 
     @Override
     public void visitChildren(Consumer<AbstractWidget> consumer) {

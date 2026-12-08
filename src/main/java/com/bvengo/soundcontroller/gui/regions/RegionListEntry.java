@@ -61,7 +61,8 @@ public class RegionListEntry extends Entry<RegionListEntry> {
     }
 
     @Override
-    public void extractContent(GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float tickDelta) {
+    //~ if <26.4 'boolean hovered'->'int mouseX, int mouseY, boolean hovered, float tickDelta', 'context);'->'context, mouseX, mouseY, tickDelta);' {
+    public void extractContent(GuiGraphicsExtractor context, boolean hovered) {
         int entryLeft = getX() + 8;
         int entryRight = getX() + getWidth() - 8;
         int centerY = getY() + (getHeight() - BUTTON_HEIGHT) / 2;
@@ -78,11 +79,12 @@ public class RegionListEntry extends Entry<RegionListEntry> {
         context.text(font, geo, entryLeft + nameWidth + 8, centerY + 1, 0xFFAAAAAA, true);
 
         this.editButton.setPosition(editX, centerY);
-        this.editButton.extractRenderState(context, mouseX, mouseY, tickDelta);
+        this.editButton.extractRenderState(context);
 
         this.deleteButton.setPosition(deleteX, centerY);
-        this.deleteButton.extractRenderState(context, mouseX, mouseY, tickDelta);
+        this.deleteButton.extractRenderState(context);
     }
+    //~}
 
     @Override
     public List<Button> children() {

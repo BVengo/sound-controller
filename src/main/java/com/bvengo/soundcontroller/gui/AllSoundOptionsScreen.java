@@ -26,6 +26,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static com.bvengo.soundcontroller.Translations.SOUND_SCREEN_TITLE;
+import static com.bvengo.soundcontroller.Translations.translatableOf;
 
 public class AllSoundOptionsScreen extends Screen {
     private final VolumeConfig config = VolumeConfig.getInstance();
@@ -63,9 +64,15 @@ public class AllSoundOptionsScreen extends Screen {
 
         //? if >=26.2 {
         this.tabNavigationBar = MenuTabBar.builder(this.tabManager, this.width)
-            .addTab(this.globalTab)
-            .addTab(this.regionsTab)
-            .addTab(this.presetsTab)
+            //? if <26.4 {
+                /*.addTab(this.globalTab)
+                .addTab(this.regionsTab)
+                .addTab(this.presetsTab)
+            *///?} else {
+                .addTab(translatableOf("tab.global"), this.globalTab)
+                .addTab(translatableOf("tab.regions"), this.regionsTab)
+                .addTab(translatableOf("tab.presets"), this.presetsTab)
+            //?}
             .build();
         //?} else {
         /*this.tabNavigationBar = TabNavigationBar.builder(this.tabManager, this.width)
@@ -80,11 +87,13 @@ public class AllSoundOptionsScreen extends Screen {
 
         this.addRegionButton = Button.builder(Translations.translatableOf("region.add"),
             b -> this.regionsTab.openAddScreen()).build();
-        this.addRegionButton.visible = false;
+        //~ if <26.4 'setVisible(false)'-> 'visible = false'
+        this.addRegionButton.setVisible(false);
 
         this.addPresetButton = Button.builder(Translations.translatableOf("preset.add"),
             b -> Minecraft.getInstance().setScreenAndShow(new PresetEditScreen(this, null))).build();
-        this.addPresetButton.visible = false;
+        //~ if <26.4 'setVisible(false)'-> 'visible = false'
+        this.addPresetButton.setVisible(false);
 
         this.tabNavigationBar.selectTab(this.currentTabIndex, false);
         this.repositionElements();
@@ -123,8 +132,10 @@ public class AllSoundOptionsScreen extends Screen {
         if (this.doneButton == null) return;
 
         this.currentTabIndex = tabIndex;
-        this.addRegionButton.visible = showRegion;
-        this.addPresetButton.visible = showPreset;
+        //~ if <26.4 'setVisible(showRegion)'-> 'visible = showRegion'
+        this.addRegionButton.setVisible(showRegion);
+        //~ if <26.4 'setVisible(showPreset)'-> 'visible = showPreset'
+        this.addPresetButton.setVisible(showPreset);
 
         if (showRegion) {
             boolean inWorld = Minecraft.getInstance().level != null;

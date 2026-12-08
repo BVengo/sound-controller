@@ -3,7 +3,7 @@ package com.bvengo.soundcontroller.gui.buttons;
 import com.bvengo.soundcontroller.SoundController;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.resources.Identifier;
 
@@ -38,8 +38,12 @@ public class HoverableButtonWidget extends Button {
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    public void extractContents(
+            GuiGraphicsExtractor context
+            //? if <26.4
+            //, int mouseX, int mouseY, float delta
+    ) {
         Identifier texture = getTextureIdentifier();
-        context.blitSprite(RenderPipelines.GUI_TEXTURED, texture, getX(), getY(), width, height);
+        context.blitSprite(GuiPipeline.TEXTURED, texture, getX(), getY(), width, height);
     }
 }

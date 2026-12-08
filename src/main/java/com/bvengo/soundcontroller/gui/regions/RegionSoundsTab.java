@@ -19,7 +19,8 @@ import net.minecraft.client.gui.layouts.Layout;
 import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.network.chat.Component;
+//? if <26.4
+//import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
 import java.util.Comparator;
@@ -86,7 +87,8 @@ public class RegionSoundsTab implements Tab {
         loadSoundOptions();
     }
 
-    @Override
+    //? if <26.4 {
+    /*@Override
     public Component getTabTitle() {
         return Translations.translatableOf("tab.sounds");
     }
@@ -95,6 +97,7 @@ public class RegionSoundsTab implements Tab {
     public Component getTabExtraNarration() {
         return Component.empty();
     }
+    *///?}
 
     @Override
     public void visitChildren(Consumer<AbstractWidget> consumer) {
