@@ -80,13 +80,18 @@ public class RegionEditScreen extends Screen {
             }
         }
 
-        generalTab = new RegionGeneralTab(existingRegion, worldKey, workingName);
-        soundsTab = new RegionSoundsTab(this, options, workingSounds);
+        this.generalTab = new RegionGeneralTab(existingRegion, worldKey, workingName);
+        this.soundsTab = new RegionSoundsTab(this, options, workingSounds);
 
         //? if >=26.2 {
         tabNavigationBar = MenuTabBar.builder(tabManager, width)
-            .addTab(generalTab)
-            .addTab(soundsTab)
+            //? if <26.4 {
+                /*.addTab(this.generalTab)
+                .addTab(this.soundsTab)
+            *///?} else {
+                .addTab(translatableOf("tab.general"), this.generalTab)
+                .addTab(translatableOf("tab.sounsd"), this.soundsTab)
+            //?}
             .build();
         //?} else {
         /*tabNavigationBar = TabNavigationBar.builder(tabManager, width)

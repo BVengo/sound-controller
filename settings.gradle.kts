@@ -9,7 +9,7 @@ pluginManagement {
 }
 
 plugins {
-    id("dev.kikugie.stonecutter") version "0.9.8"
+    id("dev.kikugie.stonecutter") version "0.10.1"
 }
 
 stonecutter {
@@ -23,7 +23,8 @@ stonecutter {
         minecraft("26.1")
         minecraft("26.2")
         minecraft("26.3")
-        vcsVersion = "26.3-fabric"
+        minecraft("26.4")
+        vcsVersion = "26.4-fabric"
     }
 }
 

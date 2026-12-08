@@ -98,7 +98,8 @@ public class PresetPickerScreen extends Screen {
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float tickDelta) {
+        //~ if <26.4 'boolean hovered'->'int mouseX, int mouseY, boolean hovered, float tickDelta', 'context);'->'context, mouseX, mouseY, tickDelta);' {
+        public void extractContent(GuiGraphicsExtractor context, boolean hovered) {
             int entryLeft = getX() + 8;
             int entryRight = getX() + getWidth() - 8;
             int centerY = getY() + (getHeight() - BUTTON_HEIGHT) / 2;
@@ -110,8 +111,9 @@ public class PresetPickerScreen extends Screen {
             context.text(font, name, entryLeft, centerY + 1, 0xFFFFFFFF, true);
 
             loadButton.setPosition(loadX, centerY);
-            loadButton.extractRenderState(context, mouseX, mouseY, tickDelta);
+            loadButton.extractRenderState(context);
         }
+        //~}
 
         @Override
         public List<Button> children() {

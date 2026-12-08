@@ -4,6 +4,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.sounds.SoundManager;
+//? if >=26.4
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
@@ -61,8 +63,11 @@ public class VolumeData {
             );
         } else {
             this.currentSoundInstance = SimpleSoundInstance.forUI(
-                    soundEvent,
+                    //~ if >= 26.4 'soundEvent'->'BuiltInRegistries.SOUND_EVENT.wrapAsHolder(soundEvent)'
+                    BuiltInRegistries.SOUND_EVENT.wrapAsHolder(soundEvent),
                     this.volume // Volume
+                    //? if >=26.4
+                    ,1.0f // Pitch
             );
         }
 

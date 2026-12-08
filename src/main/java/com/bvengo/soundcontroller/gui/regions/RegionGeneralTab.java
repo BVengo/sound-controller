@@ -136,7 +136,8 @@ public class RegionGeneralTab implements Tab {
         updateGeometryVisibility();
     }
 
-    @Override
+    //? if <26.4 {
+    /*@Override
     public Component getTabTitle() {
         return translatableOf("tab.general");
     }
@@ -145,6 +146,7 @@ public class RegionGeneralTab implements Tab {
     public Component getTabExtraNarration() {
         return Component.empty();
     }
+    *///?}
 
     @Override
     public void visitChildren(Consumer<AbstractWidget> consumer) {
@@ -281,27 +283,29 @@ public class RegionGeneralTab implements Tab {
         }
     }
 
+    //~ if <26.4 'setVisible(sphere)'->'visible = sphere', 'setVisible(!sphere)'->'visible = !sphere' {
     private void updateGeometryVisibility() {
         boolean sphere = geometryType == GeometryType.SPHERE;
-        sphereGroupLabel.visible = sphere;
-        sxField.visible = sphere;
-        syField.visible = sphere;
-        szField.visible = sphere;
-        spherePosButton.visible = sphere;
-        radiusGroupLabel.visible = sphere;
-        radiusField.visible = sphere;
+        sphereGroupLabel.setVisible(sphere);
+        sxField.setVisible(sphere);
+        syField.setVisible(sphere);
+        szField.setVisible(sphere);
+        spherePosButton.setVisible(sphere);
+        radiusGroupLabel.setVisible(sphere);
+        radiusField.setVisible(sphere);
 
-        box1GroupLabel.visible = !sphere;
-        bx1Field.visible = !sphere;
-        by1Field.visible = !sphere;
-        bz1Field.visible = !sphere;
-        corner1PosButton.visible = !sphere;
-        box2GroupLabel.visible = !sphere;
-        bx2Field.visible = !sphere;
-        by2Field.visible = !sphere;
-        bz2Field.visible = !sphere;
-        corner2PosButton.visible = !sphere;
+        box1GroupLabel.setVisible(!sphere);
+        bx1Field.setVisible(!sphere);
+        by1Field.setVisible(!sphere);
+        bz1Field.setVisible(!sphere);
+        corner1PosButton.setVisible(!sphere);
+        box2GroupLabel.setVisible(!sphere);
+        bx2Field.setVisible(!sphere);
+        by2Field.setVisible(!sphere);
+        bz2Field.setVisible(!sphere);
+        corner2PosButton.setVisible(!sphere);
     }
+    //~}
 
     private void fillPosition(EditBox x, EditBox y, EditBox z) {
         var player = Minecraft.getInstance().player;
