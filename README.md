@@ -55,6 +55,17 @@ Below is the button used to apply a preset to the current volume configuration.
 
 ---
 
+## Running
+
+Requires Java 25, ModKit and a local ModCore build.
+
+```sh
+./gradlew -Pmodkit.includeBuild=../bvengo-modkit -Pmodcore.artifacts=../bvengo-modcore/build/loader-libs buildAll
+```
+
+Combined Fabric/NeoForge JARs for 26.1, 26.2, 26.3 and 26.4 are written to
+`build/libs`. The 26.1 binary also covers 26.1.1 and 26.1.2.
+
 ## Contributing
 Contributions and suggestions are always welcome! Please limit all issues to only one feature at a time - feel free to open multiple at once if you have many ideas. Similarly, please limit pull requests to a single feature at a time and try to follow the existing code style.
 
