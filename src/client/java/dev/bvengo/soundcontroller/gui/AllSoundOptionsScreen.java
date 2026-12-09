@@ -16,6 +16,7 @@ import net.minecraft.client.gui.components.tabs.TabManager;
 import net.minecraft.client.gui.layouts.HeaderAndFooterLayout;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
+import net.minecraft.network.chat.Component;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -52,7 +53,9 @@ public class AllSoundOptionsScreen extends Screen {
         this.regionsTab = new RegionsTab(this, this.options, () -> updateFooterButtons(1, true, false));
         this.presetsTab = new PresetsTab(this, () -> updateFooterButtons(2, false, true));
 
-        this.tabNavigationBar = new TabbedPanel(tabManager, width, globalTab, regionsTab, presetsTab);
+        this.tabNavigationBar = new TabbedPanel(tabManager, width,
+                new Component[] {globalTab.getTabTitle(), regionsTab.getTabTitle(), presetsTab.getTabTitle()},
+                globalTab, regionsTab, presetsTab);
         this.addRenderableWidget(this.tabNavigationBar.widget());
 
         // Only Done goes in the layout footer — conditional buttons are positioned manually
@@ -61,11 +64,19 @@ public class AllSoundOptionsScreen extends Screen {
 
         this.addRegionButton = Button.builder(Translations.translatableOf("region.add"),
             b -> this.regionsTab.openAddScreen()).build();
-        this.addRegionButton.visible = false;
+        //? if >=26.4 {
+        this.addRegionButton.setVisible(false);
+        //?} else {
+        /*this.addRegionButton.visible = false;
+        *///?}
 
         this.addPresetButton = Button.builder(Translations.translatableOf("preset.add"),
             b -> Minecraft.getInstance().setScreenAndShow(new PresetEditScreen(this, null))).build();
-        this.addPresetButton.visible = false;
+        //? if >=26.4 {
+        this.addPresetButton.setVisible(false);
+        //?} else {
+        /*this.addPresetButton.visible = false;
+        *///?}
 
         this.tabNavigationBar.selectTab(this.currentTabIndex, false);
         this.repositionElements();
@@ -88,8 +99,16 @@ public class AllSoundOptionsScreen extends Screen {
         if (this.doneButton == null) return;
 
         this.currentTabIndex = tabIndex;
-        this.addRegionButton.visible = showRegion;
-        this.addPresetButton.visible = showPreset;
+        //? if >=26.4 {
+        this.addRegionButton.setVisible(showRegion);
+        //?} else {
+        /*this.addRegionButton.visible = showRegion;
+        *///?}
+        //? if >=26.4 {
+        this.addPresetButton.setVisible(showPreset);
+        //?} else {
+        /*this.addPresetButton.visible = showPreset;
+        *///?}
 
         if (showRegion) {
             boolean inWorld = Minecraft.getInstance().level != null;

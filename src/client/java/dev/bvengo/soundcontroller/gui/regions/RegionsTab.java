@@ -29,12 +29,14 @@ public class RegionsTab implements Tab {
         this.regionListWidget = new RegionListWidget(Minecraft.getInstance(), 200, 100, 0);
     }
 
-    @Override
+    //? if <26.4
+    //@Override
     public Component getTabTitle() {
         return dev.bvengo.soundcontroller.Translations.translatableOf("tab.regions");
     }
 
-    @Override
+    //? if <26.4
+    //@Override
     public Component getTabExtraNarration() {
         return Component.empty();
     }

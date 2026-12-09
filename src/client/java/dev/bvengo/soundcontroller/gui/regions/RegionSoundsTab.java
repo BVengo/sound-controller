@@ -86,12 +86,14 @@ public class RegionSoundsTab implements Tab {
         loadSoundOptions();
     }
 
-    @Override
+    //? if <26.4
+    //@Override
     public Component getTabTitle() {
         return Translations.translatableOf("tab.sounds");
     }
 
-    @Override
+    //? if <26.4
+    //@Override
     public Component getTabExtraNarration() {
         return Component.empty();
     }

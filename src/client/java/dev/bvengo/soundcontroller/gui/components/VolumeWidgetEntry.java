@@ -133,7 +133,11 @@ public class VolumeWidgetEntry extends Entry<VolumeWidgetEntry> {
     }
 
     @Override
-    public void extractContent(GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float tickDelta) {
+    //? if >=26.4 {
+    public void extractContent(GuiGraphicsExtractor context, boolean hovered) {
+    //?} else {
+    /*public void extractContent(GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float tickDelta) {
+    *///?}
         int leftSide, effectiveSliderWidth;
         if (panelWidth >= 0) {
             int padding = 8;
@@ -147,13 +151,25 @@ public class VolumeWidgetEntry extends Entry<VolumeWidgetEntry> {
 
         this.volumeSlider.setWidth(effectiveSliderWidth);
         this.volumeSlider.setPosition(leftSide, getY());
-        this.volumeSlider.extractRenderState(context, mouseX, mouseY, tickDelta);
+        //? if >=26.4 {
+        this.volumeSlider.extractRenderState(context);
+        //?} else {
+        /*this.volumeSlider.extractRenderState(context, mouseX, mouseY, tickDelta);
+        *///?}
 
         this.playSoundButton.setPosition(volumeSlider.getRight() + paddingAfterSearch, getY());
-        this.playSoundButton.extractRenderState(context, mouseX, mouseY, tickDelta);
+        //? if >=26.4 {
+        this.playSoundButton.extractRenderState(context);
+        //?} else {
+        /*this.playSoundButton.extractRenderState(context, mouseX, mouseY, tickDelta);
+        *///?}
 
         this.resetButton.setPosition(playSoundButton.getRight() + paddingBetweenButtons, getY());
-        this.resetButton.extractRenderState(context, mouseX, mouseY, tickDelta);
+        //? if >=26.4 {
+        this.resetButton.extractRenderState(context);
+        //?} else {
+        /*this.resetButton.extractRenderState(context, mouseX, mouseY, tickDelta);
+        *///?}
     }
 
     @Override

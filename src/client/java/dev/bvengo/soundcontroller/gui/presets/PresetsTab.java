@@ -28,12 +28,14 @@ public class PresetsTab implements Tab {
         this.presetListWidget = new PresetListWidget(Minecraft.getInstance(), 200, 100, 0);
     }
 
-    @Override
+    //? if <26.4
+    //@Override
     public Component getTabTitle() {
         return Translations.translatableOf("tab.presets");
     }
 
-    @Override
+    //? if <26.4
+    //@Override
     public Component getTabExtraNarration() {
         return Component.empty();
     }

@@ -136,12 +136,14 @@ public class RegionGeneralTab implements Tab {
         updateGeometryVisibility();
     }
 
-    @Override
+    //? if <26.4
+    //@Override
     public Component getTabTitle() {
         return translatableOf("tab.general");
     }
 
-    @Override
+    //? if <26.4
+    //@Override
     public Component getTabExtraNarration() {
         return Component.empty();
     }
@@ -281,7 +283,30 @@ public class RegionGeneralTab implements Tab {
         }
     }
 
+    //? if >=26.4 {
     private void updateGeometryVisibility() {
+        boolean sphere = geometryType == GeometryType.SPHERE;
+        sphereGroupLabel.setVisible(sphere);
+        sxField.setVisible(sphere);
+        syField.setVisible(sphere);
+        szField.setVisible(sphere);
+        spherePosButton.setVisible(sphere);
+        radiusGroupLabel.setVisible(sphere);
+        radiusField.setVisible(sphere);
+
+        box1GroupLabel.setVisible(!sphere);
+        bx1Field.setVisible(!sphere);
+        by1Field.setVisible(!sphere);
+        bz1Field.setVisible(!sphere);
+        corner1PosButton.setVisible(!sphere);
+        box2GroupLabel.setVisible(!sphere);
+        bx2Field.setVisible(!sphere);
+        by2Field.setVisible(!sphere);
+        bz2Field.setVisible(!sphere);
+        corner2PosButton.setVisible(!sphere);
+    }
+    //?} else {
+    /*private void updateGeometryVisibility() {
         boolean sphere = geometryType == GeometryType.SPHERE;
         sphereGroupLabel.visible = sphere;
         sxField.visible = sphere;
@@ -302,6 +327,7 @@ public class RegionGeneralTab implements Tab {
         bz2Field.visible = !sphere;
         corner2PosButton.visible = !sphere;
     }
+    *///?}
 
     private void fillPosition(EditBox x, EditBox y, EditBox z) {
         var player = Minecraft.getInstance().player;

@@ -14,6 +14,7 @@ import net.minecraft.client.gui.layouts.HeaderAndFooterLayout;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.network.chat.CommonComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
 import java.util.HashMap;
@@ -74,7 +75,8 @@ public class RegionEditScreen extends Screen {
         generalTab = new RegionGeneralTab(existingRegion, worldKey, workingName);
         soundsTab = new RegionSoundsTab(this, options, workingSounds);
 
-        tabNavigationBar = new TabbedPanel(tabManager, width, generalTab, soundsTab);
+        tabNavigationBar = new TabbedPanel(tabManager, width,
+                new Component[] {generalTab.getTabTitle(), soundsTab.getTabTitle()}, generalTab, soundsTab);
         addRenderableWidget(tabNavigationBar.widget());
 
         LinearLayout footerButtons = LinearLayout.horizontal().spacing(8);

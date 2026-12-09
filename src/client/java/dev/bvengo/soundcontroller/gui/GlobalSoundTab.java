@@ -96,12 +96,14 @@ public class GlobalSoundTab implements Tab {
         loadOptions();
     }
 
-    @Override
+    //? if <26.4
+    //@Override
     public Component getTabTitle() {
         return Translations.translatableOf("tab.global");
     }
 
-    @Override
+    //? if <26.4
+    //@Override
     public Component getTabExtraNarration() {
         return Component.empty();
     }

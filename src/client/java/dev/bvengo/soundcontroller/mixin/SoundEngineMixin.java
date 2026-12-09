@@ -22,14 +22,22 @@ public class SoundEngineMixin {
         }
     }
 
+    //? if neoforge && >=26.4 {
+    /*@WrapOperation(method = "playWithoutEvent(Lnet/minecraft/client/resources/sounds/SoundInstance;)Lnet/minecraft/client/sounds/SoundEngine$PlayResult;", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/sounds/SoundEngine;calculateVolume(FLnet/minecraft/sounds/SoundSource;)F"))
+    *///?} else {
     @WrapOperation(method = "play(Lnet/minecraft/client/resources/sounds/SoundInstance;)Lnet/minecraft/client/sounds/SoundEngine$PlayResult;", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/sounds/SoundEngine;calculateVolume(FLnet/minecraft/sounds/SoundSource;)F"))
+    //?}
     private float adjustInitialVolume(SoundEngine instance, float volume, SoundSource category,
             Operation<Float> original, SoundInstance sound) {
         float baseVolume = original.call(instance, volume, category);
         return SoundController.getConfig().getAdjustedVolume(sound, baseVolume);
     }
 
+    //? if neoforge && >=26.4 {
+    /*@WrapOperation(method = "playWithoutEvent(Lnet/minecraft/client/resources/sounds/SoundInstance;)Lnet/minecraft/client/sounds/SoundEngine$PlayResult;", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/resources/sounds/SoundInstance;canStartSilent()Z"))
+    *///?} else {
     @WrapOperation(method = "play(Lnet/minecraft/client/resources/sounds/SoundInstance;)Lnet/minecraft/client/sounds/SoundEngine$PlayResult;", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/resources/sounds/SoundInstance;canStartSilent()Z"))
+    //?}
     private boolean allowRegionMutedMovingSoundToStart(SoundInstance sound, Operation<Boolean> original) {
         return original.call(sound) || SoundController.getConfig().shouldStartSilently(sound);
     }
