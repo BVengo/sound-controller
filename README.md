@@ -57,10 +57,16 @@ Below is the button used to apply a preset to the current volume configuration.
 
 ## Running
 
-Requires Java 25, ModKit and a local ModCore build.
+The `standalone` branch includes its rendering and UI helpers. ModCore is not
+required to build or run this branch. ModKit remains the build tooling.
+
+The 26.4 binary also supports 26.4.1 on Fabric. NeoForge 26.4.1 requires
+an upstream loader release.
+
+Requires Java 25 and the ModKit revision pinned in `.github/workflows/build.yml`.
 
 ```sh
-./gradlew -Pmodkit.includeBuild=../bvengo-modkit -Pmodcore.artifacts=../bvengo-modcore/build/loader-libs buildAll
+./gradlew -Pmodkit.includeBuild=../bvengo-modkit buildAll
 ```
 
 Combined Fabric/NeoForge JARs for 26.1, 26.2, 26.3 and 26.4 are written to

@@ -46,5 +46,6 @@
     "soundcontroller.options.preset.load.apply": "Load",
     "soundcontroller.options.preset.delete": "Delete",
     "soundcontroller.options.preset.delete.tooltip": "Delete this preset",
-    "soundcontroller.options.preset.delete.confirm.title": "Delete Preset?"
+    "soundcontroller.options.preset.delete.confirm.title": "Delete Preset?",
+    "soundcontroller.button.toggle": "%s: %s"
 }

@@ -11,7 +11,6 @@ loaders = ["fabric", "neoforge"]
 vcs = "26.4-fabric"
 
 [dependencies]
-modcore = true
 fabric_api = true
 modmenu = true
 annotations = { loaders = ["neoforge"] }
@@ -26,7 +25,7 @@ minecraft = "26.2"
 minecraft = "26.3"
 
 [compatibility."26.4"]
-minecraft = "26.4"
+minecraft = ">=26.4 <=26.4.1"
 
 [overrides.targets."26.3.fabric".dependencies]
 fabric_api = "0.153.2+26.3"
@@ -55,7 +54,6 @@ client = ["dev.bvengo.soundcontroller.FabricSoundController"]
 modmenu = ["dev.bvengo.soundcontroller.config.ModMenuIntegration"]
 
 [metadata.fabric.depends]
-bvengomodcore = ">=0.1.0 <0.2.0"
 fabricloader = ">=0.18.4"
 fabric-api = "*"
 
@@ -71,6 +69,3 @@ update_checker = true
 [metadata.mixins]
 package = "dev.bvengo.soundcontroller.mixin"
 client = ["OptionsSubScreenMixin", "SoundEngineMixin", "SubtitleOverlayMixin"]
-
-[metadata.neoforge.depends]
-bvengomodcore = "[0.1.0,0.2.0)"
