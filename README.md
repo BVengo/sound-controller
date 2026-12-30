@@ -58,15 +58,11 @@ Below is the button used to apply a preset to the current volume configuration.
 ## Running
 
 The `modkit` branch requires a separate [BVengo ModCore](https://modrinth.com/mod/bvengo-modcore)
-0.2.x installation matching the Minecraft version. ModCore owns the shared
+installation matching the Minecraft version. ModCore owns the shared
 rendering and UI helpers. ModKit remains the build tooling.
 
-The public Modrinth releases currently provide ModCore 0.1.0 through Minecraft
-26.3. ModCore 0.2.0 and its 26.4 build must be published before these builds
-can be installed from public releases.
-
-The 26.4 binary also supports 26.4.1 on Fabric. NeoForge 26.4.1 requires
-an upstream loader release.
+See [mod.toml](mod.toml) for supported Minecraft versions, loaders and required
+dependency versions.
 
 Requires Java 25 and the ModKit revision pinned in `.github/workflows/build.yml`.
 
@@ -77,8 +73,7 @@ Requires Java 25 and the ModKit revision pinned in `.github/workflows/build.yml`
   -Pmodcore.artifacts=../bvengo-modcore/build/loader-libs buildAll
 ```
 
-Combined Fabric/NeoForge JARs for 26.1, 26.2, 26.3 and 26.4 are written to
-`build/libs`. The 26.1 binary also covers 26.1.1 and 26.1.2.
+Combined Fabric/NeoForge JARs are written to `build/libs`, one per Minecraft baseline.
 
 ## Contributing
 Contributions and suggestions are always welcome! Please limit all issues to only one feature at a time - feel free to open multiple at once if you have many ideas. Similarly, please limit pull requests to a single feature at a time and try to follow the existing code style.
