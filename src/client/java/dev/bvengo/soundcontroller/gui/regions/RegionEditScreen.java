@@ -8,7 +8,7 @@ import dev.bvengo.soundcontroller.region.RegionData;
 import dev.bvengo.soundcontroller.region.RegionGeometry;
 import net.minecraft.client.Options;
 import net.minecraft.client.gui.components.Button;
-import dev.bvengo.soundcontroller.client.ui.TabbedPanel;
+import dev.bvengo.modcore.client.ui.TabbedPanel;
 import net.minecraft.client.gui.components.tabs.TabManager;
 import net.minecraft.client.gui.layouts.HeaderAndFooterLayout;
 import net.minecraft.client.gui.screens.Screen;

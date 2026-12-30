@@ -1,6 +1,6 @@
 package dev.bvengo.soundcontroller.gui.regions;
 
-import dev.bvengo.soundcontroller.client.ui.ScrollableList;
+import dev.bvengo.modcore.client.ui.ScrollableList;
 import net.minecraft.client.Minecraft;
 
 public final class RegionListWidget extends ScrollableList<RegionListEntry> {

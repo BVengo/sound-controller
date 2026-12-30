@@ -1,7 +1,7 @@
 package dev.bvengo.soundcontroller.gui.buttons;
 
-import dev.bvengo.soundcontroller.client.ui.ButtonSprites;
-import dev.bvengo.soundcontroller.client.ui.SpriteTriggerButton;
+import dev.bvengo.modcore.client.ui.ButtonSprites;
+import dev.bvengo.modcore.client.ui.SpriteTriggerButton;
 import dev.bvengo.soundcontroller.SoundController;
 import dev.bvengo.soundcontroller.Translations;
 import net.minecraft.network.chat.Component;
