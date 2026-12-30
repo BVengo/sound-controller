@@ -55,6 +55,26 @@ Below is the button used to apply a preset to the current volume configuration.
 
 ---
 
+## Running
+
+The `modkit` branch requires a separate [BVengo ModCore](https://modrinth.com/mod/bvengo-modcore)
+installation matching the Minecraft version. ModCore owns the shared
+rendering and UI helpers. ModKit remains the build tooling.
+
+See [mod.toml](mod.toml) for supported Minecraft versions, loaders and required
+dependency versions.
+
+Requires Java 25 and the ModKit revision pinned in `.github/workflows/build.yml`.
+
+```sh
+# Build ModCore first from its main branch.
+(cd ../bvengo-modcore && ./gradlew -Pmodkit.includeBuild=../bvengo-modkit buildAll)
+./gradlew -Pmodkit.includeBuild=../bvengo-modkit \
+  -Pmodcore.artifacts=../bvengo-modcore/build/loader-libs buildAll
+```
+
+Combined Fabric/NeoForge JARs are written to `build/libs`, one per Minecraft baseline.
+
 ## Contributing
 Contributions and suggestions are always welcome! Please limit all issues to only one feature at a time - feel free to open multiple at once if you have many ideas. Similarly, please limit pull requests to a single feature at a time and try to follow the existing code style.
 
